@@ -60,7 +60,7 @@ button,input,select,textarea{font:inherit}
 .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:22px}
 .tab-btn{border:1px solid #e5d1b5;background:#fff;border-radius:13px;padding:12px 24px;font-weight:900;cursor:pointer}
 .tab-btn.active{background:var(--orange);border-color:var(--orange);color:#fff}
-.portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;position:relative}
+.portfolio-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:relative}
 .portfolio-card{background:#fff;border:1px solid #ead7bc;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(87,55,22,.08)}
 .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#ffd78a,#ffbba5);display:grid;place-items:center;position:relative;color:#85441f;font-weight:900}
 .thumb:after{content:"▶";display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.9);font-size:22px}
@@ -75,7 +75,7 @@ button,input,select,textarea{font:inherit}
   position:absolute!important;
   left:-100000px!important;
   top:0!important;
-  width:calc((100% - 14px)/2)!important;
+  width:100%!important;
   visibility:hidden!important;
   pointer-events:none!important;
 }
@@ -185,7 +185,7 @@ button,input,select,textarea{font:inherit}
 
 /* v10 portfolio compact layout */
 #portfolio .wrapper{width:min(940px,calc(100% - 32px))}
-#portfolio .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#portfolio .portfolio-grid{grid-template-columns:minmax(0,1fr);gap:14px;width:min(100%,562px);margin-inline:auto}
 #portfolio .portfolio-card{border-radius:15px}
 #portfolio .video-frame{aspect-ratio:16/9}
 #portfolio .portfolio-body{padding:0}
