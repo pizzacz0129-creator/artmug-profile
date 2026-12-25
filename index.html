@@ -505,71 +505,20 @@ html:has(#filmDialog[open]){overflow:hidden}
 }
 
 
-/* v25 align portfolio tabs with video columns */
+/* Keep the gap between categories on the portfolio centerline. */
 #portfolio .tabs{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-  width:100%;
-  margin:18px 0;
+  width:min(100%,250px);
+  gap:10px;
+  margin:18px auto;
 }
 #portfolio .tab-btn{
-  justify-self:center;
-}
-@media(max-width:900px){
-  #portfolio .tabs{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-}
-
-
-/* v25 grouped portfolio tabs, shifted left */
-#portfolio .tabs{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:10px;
-  width:auto;
-  margin:18px 0;
-  transform:translateX(-45px);
-}
-#portfolio .tab-btn{
-  justify-self:auto;
-}
-@media(max-width:900px){
-  #portfolio .tabs{
-    display:flex;
-    gap:10px;
-    transform:none;
-  }
-}
-
-
-/* portfolio tabs: 2 categories centered in one row */
-#portfolio .tabs{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:10px;
   width:100%;
-  margin:18px 0;
-  transform:none;
+  padding-inline:6px;
+  text-align:center;
+  white-space:nowrap;
 }
-#portfolio .tab-btn:first-child,
-#portfolio .tab-btn:last-child{
-  justify-self:auto;
-}
-@media(max-width:900px){
-  #portfolio .tabs{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
-    transform:none;
-  }
-}
-
 
 /* v25 show full viewer-response image without cropping */
 #comments .image-frame{
