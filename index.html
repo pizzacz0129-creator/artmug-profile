@@ -66,13 +66,14 @@ button,input,select,textarea{font:inherit}
 .thumb:after{content:"▶";display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.9);font-size:22px}
 .portfolio-body{padding:0}
 .video-frame{position:relative;aspect-ratio:16/9;background:#1d1d1d;overflow:hidden}
-#portfolio button.video-frame{display:block;width:100%;padding:0;border:0;cursor:pointer}
-#portfolio .video-frame img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
-#portfolio .video-frame span{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#170e08b8;border:1px solid #ffffff85;box-shadow:0 3px 16px #0003;transition:background .16s}
-#portfolio .video-frame span:after{content:"";border-left:18px solid white;border-block:11px solid transparent;margin-left:5px}
-#portfolio .video-frame:is(:hover,:focus-visible) span{background:var(--orange)}
-#portfolio .video-frame:focus-visible{outline:4px solid white;outline-offset:-5px}
 #portfolio .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#portfolio .portfolio-card{align-self:start}
+.clip-tools{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fffaf2;color:#392f27;font:13px Arial,sans-serif;font-variant-numeric:tabular-nums}
+.clip-tools button{border:0;background:transparent;color:inherit;cursor:pointer;padding:6px 2px;font-weight:700;white-space:nowrap}
+.clip-tools input{min-width:32px;flex:1;width:0;accent-color:#e64b1b;cursor:pointer}
+.clip-tools time{white-space:nowrap}
+.clip-box:fullscreen{display:flex;flex-direction:column;justify-content:center;background:black}
+.clip-box:fullscreen .video-frame{width:100%;height:calc(100% - 44px);aspect-ratio:auto!important}
 .portfolio-body h3{margin:0 0 8px}
 .meta{font-size:14px;color:var(--muted);line-height:1.65}
 .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
@@ -1021,7 +1022,7 @@ button,input,select,textarea{font:inherit}
 <button class="tab-btn active" data-cat="game">게임 · 합방</button>
 <button class="tab-btn" data-cat="talk">토크</button>
 </div>
-<div class="portfolio-grid"><article class="portfolio-card game"><button type="button" class="video-frame" data-video="YIzSN-LLJ1M" aria-label="게임 · 합방 1번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/YIzSN-LLJ1M/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card game"><button type="button" class="video-frame" data-video="M0q0QbT_FgE" aria-label="게임 · 합방 2번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/M0q0QbT_FgE/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card game"><button type="button" class="video-frame" data-video="kBVadS8gEuo" aria-label="게임 · 합방 3번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/kBVadS8gEuo/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card game"><button type="button" class="video-frame" data-video="-i6GhlEXGvI" aria-label="게임 · 합방 4번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/-i6GhlEXGvI/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card game"><button type="button" class="video-frame" data-video="MVs2kmB5Z3s" aria-label="게임 · 합방 5번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/MVs2kmB5Z3s/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card game"><button type="button" class="video-frame" data-video="4dIMV5d6OzM" aria-label="게임 · 합방 6번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/4dIMV5d6OzM/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card game"><button type="button" class="video-frame" data-video="nt-hiTm4d7A" aria-label="게임 · 합방 7번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/nt-hiTm4d7A/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card game"><button type="button" class="video-frame" data-video="kAzpwDVrl_0" aria-label="게임 · 합방 8번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/kAzpwDVrl_0/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card talk hidden"><button type="button" class="video-frame" data-video="ctxEQysfaI4" aria-label="토크 1번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/ctxEQysfaI4/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card talk hidden"><button type="button" class="video-frame" data-video="f7pguS1olYQ" aria-label="토크 2번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/f7pguS1olYQ/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card talk hidden"><button type="button" class="video-frame" data-video="us5E2T19ctU" aria-label="토크 3번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/us5E2T19ctU/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card talk hidden"><button type="button" class="video-frame" data-video="vL-ROhK9kaw" aria-label="토크 4번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/vL-ROhK9kaw/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card talk hidden"><button type="button" class="video-frame" data-video="SINedddWTh0" aria-label="토크 5번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/SINedddWTh0/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card talk hidden"><button type="button" class="video-frame" data-video="wU1FjsiY3I4" aria-label="토크 6번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/wU1FjsiY3I4/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card talk hidden"><button type="button" class="video-frame" data-video="pjLtVDWfTYs" aria-label="토크 7번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/pjLtVDWfTYs/maxresdefault.jpg"><span aria-hidden="true"></span></button></article><article class="portfolio-card talk hidden"><button type="button" class="video-frame" data-video="QL22q5FHmeI" aria-label="토크 8번 영상 재생"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/QL22q5FHmeI/maxresdefault.jpg"><span aria-hidden="true"></span></button></article></div>
+<div class="portfolio-grid"><article class="portfolio-card game"><div class="clip-box"><div class="video-frame"><iframe title="게임 · 합방 1번 영상 재생" src="https://www.youtube-nocookie.com/embed/YIzSN-LLJ1M?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card game"><div class="clip-box"><div class="video-frame"><iframe title="게임 · 합방 2번 영상 재생" src="https://www.youtube-nocookie.com/embed/M0q0QbT_FgE?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card game"><div class="clip-box"><div class="video-frame"><iframe title="게임 · 합방 3번 영상 재생" src="https://www.youtube-nocookie.com/embed/kBVadS8gEuo?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card game"><div class="clip-box"><div class="video-frame"><iframe title="게임 · 합방 4번 영상 재생" src="https://www.youtube-nocookie.com/embed/-i6GhlEXGvI?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card game"><div class="clip-box"><div class="video-frame"><iframe title="게임 · 합방 5번 영상 재생" src="https://www.youtube-nocookie.com/embed/MVs2kmB5Z3s?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card game"><div class="clip-box"><div class="video-frame"><iframe title="게임 · 합방 6번 영상 재생" src="https://www.youtube-nocookie.com/embed/4dIMV5d6OzM?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card game"><div class="clip-box"><div class="video-frame"><iframe title="게임 · 합방 7번 영상 재생" src="https://www.youtube-nocookie.com/embed/nt-hiTm4d7A?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card game"><div class="clip-box"><div class="video-frame"><iframe title="게임 · 합방 8번 영상 재생" src="https://www.youtube-nocookie.com/embed/kAzpwDVrl_0?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card talk hidden"><div class="clip-box"><div class="video-frame"><iframe title="토크 1번 영상 재생" src="https://www.youtube-nocookie.com/embed/ctxEQysfaI4?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card talk hidden"><div class="clip-box"><div class="video-frame"><iframe title="토크 2번 영상 재생" src="https://www.youtube-nocookie.com/embed/f7pguS1olYQ?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card talk hidden"><div class="clip-box"><div class="video-frame"><iframe title="토크 3번 영상 재생" src="https://www.youtube-nocookie.com/embed/us5E2T19ctU?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card talk hidden"><div class="clip-box"><div class="video-frame"><iframe title="토크 4번 영상 재생" src="https://www.youtube-nocookie.com/embed/vL-ROhK9kaw?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card talk hidden"><div class="clip-box"><div class="video-frame"><iframe title="토크 5번 영상 재생" src="https://www.youtube-nocookie.com/embed/SINedddWTh0?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card talk hidden"><div class="clip-box"><div class="video-frame"><iframe title="토크 6번 영상 재생" src="https://www.youtube-nocookie.com/embed/wU1FjsiY3I4?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card talk hidden"><div class="clip-box"><div class="video-frame"><iframe title="토크 7번 영상 재생" src="https://www.youtube-nocookie.com/embed/pjLtVDWfTYs?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article><article class="portfolio-card talk hidden"><div class="clip-box"><div class="video-frame"><iframe title="토크 8번 영상 재생" src="https://www.youtube-nocookie.com/embed/QL22q5FHmeI?controls=0&amp;playsinline=1&amp;enablejsapi=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></article></div>
 </div>
 </section>
 <section class="section" id="comments">
@@ -1302,39 +1303,53 @@ button,input,select,textarea{font:inherit}
 <script>
 (()=>{
  let active=null;
- function stop(){
+ function pause(){
    if(!active)return;
-   active.frame.replaceWith(active.button);
+   active.y.pauseVideo();
+   clearInterval(active.timer);
+   active.bar.remove();
    active=null;
  }
- document.querySelectorAll('#portfolio .tab-btn').forEach(tab=>{
-   tab.addEventListener('click',()=>{
-     if(active && !active.frame.parentElement.classList.contains(tab.dataset.cat))stop();
-   });
- });
- document.querySelectorAll('#portfolio [data-video]').forEach(btn=>{
-   const image=btn.querySelector('img');
-   function fallback(){
-     if(image.src.includes('maxresdefault'))image.src=image.src.replace('maxresdefault','hqdefault');
-   }
-   image.onerror=fallback;
-   image.onload=()=>{if(image.naturalWidth<=120)fallback()};
-   if(image.complete && image.naturalWidth<=120)fallback();
-   btn.addEventListener('click',()=>{
-     stop();
-     const frame=document.createElement('div');
-     frame.className='video-frame';
-     const player=document.createElement('iframe');
-     player.title=btn.getAttribute('aria-label');
-     player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-     player.allowFullscreen=true;
-     player.referrerPolicy='strict-origin-when-cross-origin';
-     player.src='https://www.youtube-nocookie.com/embed/'+btn.dataset.video+'?autoplay=1&playsinline=1&controls=1&rel=0';
-     frame.append(player);
-     btn.replaceWith(frame);
-     active={frame,button:btn};
-   });
- });
+ document.querySelectorAll('#portfolio .tab-btn').forEach(tab=>tab.addEventListener('click',()=>{
+   if(active && !active.box.parentElement.classList.contains(tab.dataset.cat))pause();
+ }));
+ function connect(player){
+     const box=player.parentElement.parentElement;
+     const bar=document.createElement('div');
+     bar.className='clip-tools';
+     bar.innerHTML='<button type="button">재생</button><input aria-label="재생 위치" type="range" min="0" max="1" value="0" step="0.1"><time>0:00 / 0:00</time><button type="button">음소거</button><button type="button">전체화면</button>';
+     const [play,seek,clock,mute,full]=bar.children;
+     full.hidden=!document.fullscreenEnabled;
+     const stamp=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+     new YT.Player(player,{events:{onStateChange:({target:y,data})=>{
+       if(data!==1 || active?.y===y)return;
+       pause();
+       const state=active={y,bar,box};
+       box.append(bar);
+       const playing=()=>[1,3].includes(y.getPlayerState());
+       const update=()=>{
+         const d=y.getDuration()||0, n=y.getCurrentTime()||0;
+         seek.max=d||1;
+         if(!seek.matches(':active'))seek.value=n;
+         clock.textContent=stamp(n)+' / '+stamp(d);
+         play.textContent=playing()?'일시정지':'재생';
+         mute.textContent=y.isMuted()?'소리 켜기':'음소거';
+         full.textContent=document.fullscreenElement===box?'축소':'전체화면';
+       };
+       play.onclick=()=>playing()?y.pauseVideo():y.playVideo();
+       seek.onchange=()=>y.seekTo(Number(seek.value),true);
+       mute.onclick=()=>y.isMuted()?y.unMute():y.mute();
+       full.onclick=()=>document.fullscreenElement===box?document.exitFullscreen():box.requestFullscreen();
+       update();
+       state.timer=setInterval(update,350);
+     }}});
+ }
+ const players=document.querySelectorAll('#portfolio iframe');
+ window.onYouTubeIframeAPIReady=()=>players.forEach(connect);
+ const api=document.createElement('script');
+ api.onerror=()=>players.forEach(p=>p.src=p.src.replace('controls=0','controls=1'));
+ api.src='https://www.youtube.com/iframe_api';
+ document.head.append(api);
 })();
 </script>
 <div class="modal" id="modal"><img alt="" id="modalImg"></div>
