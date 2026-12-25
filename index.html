@@ -184,8 +184,8 @@ button,input,select,textarea{font:inherit}
 }
 
 /* v10 portfolio compact layout */
-#portfolio .wrapper{width:min(940px,calc(100% - 32px))}
-#portfolio .portfolio-grid{grid-template-columns:minmax(0,1fr);gap:14px;width:min(100%,562px);margin-inline:auto}
+#portfolio .wrapper{width:min(1138px,calc(100% - 32px))}
+#portfolio .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 14px;width:100%;margin-inline:auto}
 #portfolio .portfolio-card{border-radius:15px}
 #portfolio .video-frame{aspect-ratio:16/9}
 #portfolio .portfolio-body{padding:0}
@@ -194,7 +194,7 @@ button,input,select,textarea{font:inherit}
 #subtitles .image-frame img{width:100%;aspect-ratio:16/9;object-fit:cover}
 @media(max-width:900px){
   #portfolio .wrapper{width:min(620px,calc(100% - 24px))}
-  #portfolio .portfolio-grid{grid-template-columns:1fr}
+  #portfolio .portfolio-grid{grid-template-columns:1fr;max-width:562px}
 }
 
 /* v11 image fill refinements */
