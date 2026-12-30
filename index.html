@@ -1002,12 +1002,19 @@ button,input,select,textarea{font:inherit}
 
 <section class="section" id="schedule">
 <div class="wrapper">
-<div class="section-head"><div class="kicker">05 · SCHEDULE</div><h2>작업 일정</h2><p class="desc">현재 작업 상태와 다음 신규 작업 가능일을 확인할 수 있습니다.</p></div>
+<div class="section-head"><div class="kicker">05 · SCHEDULE</div><h2><button type="button" id="scheduleTitle" aria-controls="adminTools" aria-expanded="false">작업 일정</button></h2><p class="desc">현재 작업 상태와 다음 신규 작업 가능일을 확인할 수 있습니다.</p></div>
 <div class="panel calendar-panel" id="schedulePanel">
 <div class="schedule-toolbar" id="adminTools" hidden>
 <button class="schedule-tool" id="scheduleEditBtn" type="button">관리자 로그인</button>
 <button class="schedule-tool" id="scheduleLogoutBtn" type="button" hidden>로그아웃</button>
 </div>
+<form id="scheduleLogin" hidden>
+  <label for="schedulePassword">관리자 비밀번호</label>
+  <input id="schedulePassword" type="password" autocomplete="current-password" required>
+  <button class="schedule-tool" type="submit">로그인</button>
+  <button class="schedule-tool" type="button" id="cancelLogin">취소</button>
+  <span role="alert" id="loginError"></span>
+</form>
 <div class="schedule-help" id="scheduleHelp">
 방문자는 달을 이동해 작업 가능 일정을 확인할 수 있습니다.
 </div>
@@ -1362,7 +1369,26 @@ document.getElementById('toggleBreakdown').onclick=()=>document.getElementById('
   'use strict';
 // 관리 화면에서도 실제 편집 권한은 기존 Supabase 로그인으로 확인합니다.
 const adminView = window.self === window.top && new URLSearchParams(location.search).get('admin') === '1';
-document.getElementById('adminTools').hidden = !adminView;
+const toolbar = document.getElementById('adminTools');
+const titleButton = document.getElementById('scheduleTitle');
+const form = document.getElementById('scheduleLogin');
+const passwordField = document.getElementById('schedulePassword');
+const loginError = document.getElementById('loginError');
+function showTools(show) {
+  toolbar.hidden = !show;
+  titleButton.setAttribute('aria-expanded', String(show));
+}
+showTools(adminView);
+let taps = [];
+titleButton.addEventListener('click', () => {
+  const now = performance.now();
+  taps = taps.filter(t => now - t <= 1800);
+  taps.push(now);
+  if (taps.length === 3) {
+    taps = [];
+    showTools(true);
+  }
+});
   const CONFIG = Object.freeze({
     supabaseUrl: 'https://dwodundpgzywxdeujgsq.supabase.co',
     supabaseKey: 'sb_publishable_jRrW5fZ7_sj1gQpf2V7PGQ_gD7oEiHL',
@@ -1669,26 +1695,43 @@ if (!silent) { els.nextOpen.textContent='문의해 주세요'; toast('일정을 
     state.selectedDate = null;
   }
 
-  async function login() {
-    const password = prompt('관리자 비밀번호를 입력하세요.');
-    if (!password) return;
-
-    const { data, error } = await client.auth.signInWithPassword({
-      email: CONFIG.adminEmail,
-      password
-    });
-
-    if (error) {
-      console.error('[calendar] login failed:', error);
-      alert(`로그인 실패: ${describeError(error)}`);
-      return;
-    }
-
-    state.user = data.user;
-    state.editing = true;
-    updateAdminUI();
-    toast('관리자 편집 모드가 켜졌습니다.');
+  function dismissLogin() {
+    form.reset();
+    form.hidden = true;
+    loginError.textContent = '';
   }
+  document.getElementById('cancelLogin').addEventListener('click', dismissLogin);
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Escape') dismissLogin();
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const submit = form.querySelector('[type=submit]');
+    if (submit.disabled || form.hidden || !passwordField.value) return;
+    const password = passwordField.value;
+    passwordField.value = '';
+    loginError.textContent = '';
+    submit.disabled = true;
+    try {
+      const { data, error } = await client.auth.signInWithPassword({
+        email: CONFIG.adminEmail, password
+      });
+      if (error || !data?.user) {
+        loginError.textContent = '로그인에 실패했습니다. 비밀번호와 연결 상태를 확인해 주세요.';
+        passwordField.focus({preventScroll:true});
+        return;
+      }
+      dismissLogin();
+      state.user = data.user;
+      state.editing = true;
+      updateAdminUI();
+      toast('관리자 편집 모드가 켜졌습니다.');
+    } catch {
+      loginError.textContent = '로그인 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
 
   function bindEvents() {
     els.prevBtn?.addEventListener('click', () => {
@@ -1703,7 +1746,8 @@ if (!silent) { els.nextOpen.textContent='문의해 주세요'; toast('일정을 
 
     els.editBtn?.addEventListener('click', async () => {
       if (!state.user) {
-        await login();
+        form.hidden = false;
+      passwordField.focus({preventScroll:true});
         return;
       }
       state.editing = !state.editing;
@@ -1715,6 +1759,8 @@ if (!silent) { els.nextOpen.textContent='문의해 주세요'; toast('일정을 
       state.user = null;
       state.editing = false;
       updateAdminUI();
+      dismissLogin();
+      showTools(adminView);
       toast('로그아웃했습니다.');
     });
 
@@ -2340,7 +2386,13 @@ document.addEventListener("DOMContentLoaded", function(){
 </style> 
 <style>
 #schedule .section-head .desc{word-break:keep-all;text-wrap:balance}
-#adminTools[hidden]{display:none!important}
+#adminTools[hidden],#scheduleLogin[hidden]{display:none!important}
+#scheduleTitle{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:none;margin:0;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:default}
+#scheduleLogin{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 16px;color:#653515}
+#schedulePassword{font:inherit;min-width:0;width:min(100%,220px);padding:9px;border:1px solid #e5c493;border-radius:10px;background:white}
+#scheduleLogin [type=submit]{color:white;background:var(--orange-dark)}
+#loginError:not(:empty){width:100%;text-align:right;color:#a12f14}
+@media(max-width:600px){#scheduleLogin label,#schedulePassword{width:100%}}
 .hero h1,.hero p,#subtitles .desc,#process,.section-note{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
 .hero h1{font-size:clamp(32px,5vw,58px);text-wrap:balance}
 .hero h1 span{display:inline-block}
