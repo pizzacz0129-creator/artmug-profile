@@ -1002,9 +1002,9 @@ button,input,select,textarea{font:inherit}
 
 <section class="section" id="schedule">
 <div class="wrapper">
-<div class="section-head"><div class="kicker">05 · SCHEDULE</div><h2>작업 일정</h2><p class="desc">현재 작업 상태와 다음 신규 작업 가능일을 확인할 수 있습니다.</p></div>
+<div class="section-head"><div class="kicker">05 · SCHEDULE</div><h2><button type="button" id="scheduleTitle" aria-controls="adminTools" aria-expanded="false">작업 일정</button></h2><p class="desc">현재 작업 상태와 다음 신규 작업 가능일을 확인할 수 있습니다.</p></div>
 <div class="panel calendar-panel" id="schedulePanel">
-<div class="schedule-toolbar" id="adminTools">
+<div class="schedule-toolbar" id="adminTools" hidden>
 <button class="schedule-tool" id="scheduleEditBtn" type="button">관리자 로그인</button>
 <button class="schedule-tool" id="scheduleLogoutBtn" type="button" hidden>로그아웃</button>
 </div>
@@ -1368,10 +1368,36 @@ document.getElementById('toggleBreakdown').onclick=()=>document.getElementById('
 (() => {
   'use strict';
 // 관리 화면에서도 실제 편집 권한은 기존 Supabase 로그인으로 확인합니다.
+const adminView = window.self === window.top && new URLSearchParams(location.search).get('admin') === '1';
+const toolbar = document.getElementById('adminTools');
+const titleButton = document.getElementById('scheduleTitle');
 const form = document.getElementById('scheduleLogin');
 const passwordField = document.getElementById('schedulePassword');
 const loginError = document.getElementById('loginError');
-const CONFIG = Object.freeze({
+function showTools(show) {
+  toolbar.hidden = !show;
+  titleButton.setAttribute('aria-expanded', String(show));
+}
+showTools(adminView);
+window.addEventListener('message', event => {
+  if (window === window.parent || event.source !== window.parent ||
+      !/^https:\/\/([a-z0-9-]+\.)*artmug\.kr$/i.test(event.origin)) return;
+  const msg = event.data;
+  if (msg?.type === 'requestOffset' && msg.id === 'schedule' && msg.showScheduleTools === true) {
+    showTools(true);
+  }
+});
+let taps = [];
+titleButton.addEventListener('click', () => {
+  const now = performance.now();
+  taps = taps.filter(t => now - t <= 1800);
+  taps.push(now);
+  if (taps.length === 3) {
+    taps = [];
+    showTools(true);
+  }
+});
+  const CONFIG = Object.freeze({
     supabaseUrl: 'https://dwodundpgzywxdeujgsq.supabase.co',
     supabaseKey: 'sb_publishable_jRrW5fZ7_sj1gQpf2V7PGQ_gD7oEiHL',
     adminEmail: 'pizzacz0129@gmail.com',
@@ -1742,7 +1768,7 @@ if (!silent) { els.nextOpen.textContent='문의해 주세요'; toast('일정을 
       state.editing = false;
       updateAdminUI();
       dismissLogin();
-      
+      showTools(adminView);
       toast('로그아웃했습니다.');
     });
 
@@ -2201,83 +2227,7 @@ html.artmug-embedded .mobile-bar {
 }
 </style>
 
-<script>
-/* 모바일·아트머그 iframe 전체 높이 동기화 */
-(function(){
-  function embedded(){
-    try{return window.self!==window.top;}catch(e){return true;}
-  }
 
-function measuredHeight(){
-  const last = document.getElementById('apply');
-  return Math.ceil(last.getBoundingClientRect().bottom + window.scrollY + 24);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  var timer=null;
-  function reportHeight(){
-    if(!embedded()) return;
-    clearTimeout(timer);
-    timer=setTimeout(function(){
-      var height=measuredHeight();
-
-      /* 아트머그 버전별 수신 형식에 대응 */
-      window.parent.postMessage({type:'artmugContentHeight',height:height,contentMeasured:true},'*');
-      window.parent.postMessage({type:'resizeIframe',height:height},'*');
-      window.parent.postMessage({type:'setIframeHeight',height:height},'*');
-      window.parent.postMessage({type:'setHeight',height:height},'*');
-      window.parent.postMessage({type:'resize',height:height},'*');
-    },60);
-  }
-
-  window.addEventListener('load',reportHeight);
-  window.addEventListener('resize',reportHeight);
-  window.addEventListener('orientationchange',reportHeight);
-
-  document.addEventListener('click',function(){
-    setTimeout(reportHeight,0);
-    setTimeout(reportHeight,250);
-    setTimeout(reportHeight,700);
-  },true);
-
-  document.addEventListener('input',reportHeight,true);
-  document.addEventListener('change',reportHeight,true);
-
-  if('ResizeObserver' in window){
-    new ResizeObserver(reportHeight).observe(document.body);
-  }
-
-  if('MutationObserver' in window){
-    new MutationObserver(reportHeight).observe(document.body,{
-      childList:true,
-      subtree:true,
-      attributes:true,
-      attributeFilter:['class','style','hidden','aria-expanded']
-    });
-  }
-
-  [0,200,500,1000,1800,3000,5000,8000].forEach(function(delay){
-    setTimeout(reportHeight,delay);
-  });
-})();
-</script>
 
 
 <script>
@@ -2368,8 +2318,8 @@ document.addEventListener("DOMContentLoaded", function(){
 </style> 
 <style>
 #schedule .section-head .desc{word-break:keep-all;text-wrap:balance}
-#scheduleLogin[hidden]{display:none!important}
-
+#adminTools[hidden],#scheduleLogin[hidden]{display:none!important}
+#scheduleTitle{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:none;margin:0;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:default}
 #scheduleLogin{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 16px;color:#653515}
 #schedulePassword{font:inherit;min-width:0;width:min(100%,220px);padding:9px;border:1px solid #e5c493;border-radius:10px;background:white}
 #scheduleLogin [type=submit]{color:white;background:var(--orange-dark)}
